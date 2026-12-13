@@ -13,7 +13,7 @@ From-scratch pretraining of a looped hybrid linear-attention + MoE architecture:
 
 - **Architecture:** 20 unique blocks / 32 executions (`4 prelude + 12 looped core × 2 + 4 tail`), **3:1 Gated DeltaNet + GQA** hybrid (`24 GDN + 8 GQA`), 4-stream `xHC`, tied `32,768` vocab with native `<|think|>` / `</think>` tokens.
 - **Scale & Upcycling:** `3.457B` Stage-1 (`23` routed + `1` shared + `1` active) → `4.086B` Stage-2 (`28` routed experts via zero-shock squared-gain hierarchical upcycling), **~1.06B active MACs/token**.
-- **Live Status (2026-12-12):** Stage-1 reached **1.105B tokens** (`step 16,860`, `val_loss = 2.2247` at step `16,800`) pre-move and resumed cleanly from `ckpt_step_016500` with lossless `a_proj`/`b_proj` Muon→AdamW migration. Completed **18 Dec 12 Kaggle pilots/audits** (`ns4_then_ns10_cooldown`, `wd_003`, `gate_lr_10x`, `arm4_omega_gptoss_full` won; `SAGE-CLR`, `crosspass_r16`, stochastic depth dropout rejected; `OpenThoughts-114k` flagged at `dup_frac=0.998`) and **5-branch DiLoCo pre-merge verification** (`538` keys, `0` non-finite deltas, `19.41 dB` real-ckpt MXFP4 SQNR). Stage-2 v3 shards (`7B` stable + `3B` anneal) and opt-in zero-shock reasoning stack (`MTP`, `LoopSpec`, `Aurelius-Think v2`, `Aurelius-IM³`) are CPU-verified and staged.
+- **Live Status (2026-12-13):** Stage-1 Leg 1E passed **1.180B tokens** (`step 18,000`, best `val_loss = 2.2136` at step `17,900`). Real-checkpoint `ckpt_step_017500` audits proved Muon keeps MoE kurtosis sub-Gaussian (`2.438`, `19.606 dB` MXFP4 vs `18.905 dB` Hadamard) and `K=1→2` improves NLL `4.8723→4.3845`. Stage-2 v3 shards (with 3-point dedup + 13-gram decon) and `--grouped-moe` / `TaH2` early-exit upgrades are CPU-verified and staged.
 
 ---
 
